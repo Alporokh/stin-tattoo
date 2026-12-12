@@ -1,0 +1,46 @@
+/* Partners section (from partners-kit), restyled for STIN:
+   white cards, hairline borders, square corners, mono labels, logos in greyscale until hover. */
+.pt-section{border-top:1px solid #E8E4DF}
+.pt-grid{
+  --pt-bg:#FFFFFF; --pt-border:#E8E4DF; --pt-border-hover:#0A0A0A;
+  --pt-text:#0A0A0A; --pt-muted:#6B6560; --pt-dot:#0A0A0A;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+}
+@media (max-width:960px){.pt-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.pt-grid{grid-template-columns:1fr}}
+
+.pt-card{
+  display:flex; flex-direction:column; gap:4px; min-width:0; padding:28px 26px 24px;
+  background:var(--pt-bg); border:1px solid var(--pt-border); border-radius:0;
+  color:var(--pt-text); text-decoration:none; transition:border-color .35s ease;
+}
+a.pt-card:hover{border-color:var(--pt-border-hover)}
+a.pt-card:focus-visible{outline:1px solid var(--pt-text); outline-offset:3px}
+
+.pt-card__top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:24px}
+.pt-card__logo{
+  width:72px; height:72px; flex:0 0 auto; border-radius:50%; object-fit:cover;
+  box-shadow:0 0 0 1px var(--pt-border); filter:grayscale(1); transition:filter .4s ease;
+}
+a.pt-card:hover .pt-card__logo{filter:none}
+.pt-card__pill{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--pt-border);
+  font-family:'JetBrains Mono','Courier New',monospace; font-size:.72rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--pt-muted); line-height:1; white-space:nowrap;
+}
+.pt-card__dot{width:5px; height:5px; border-radius:50%; background:var(--pt-dot)}
+.pt-card__name{
+  font-family:'Inter',system-ui,sans-serif; font-weight:500; font-size:1.15rem;
+  line-height:1.25; letter-spacing:.01em; text-transform:uppercase;
+}
+.pt-card__cat{
+  font-family:'JetBrains Mono','Courier New',monospace; font-size:.7rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--pt-muted);
+}
+.pt-card__desc{margin-top:14px; font-size:.9rem; line-height:1.65; font-weight:300; color:var(--pt-muted)}
+.pt-card__url{
+  margin-top:auto; padding-top:20px; font-family:'JetBrains Mono','Courier New',monospace;
+  font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--pt-text);
+}
+.pt-card--soon{align-items:center; justify-content:center; gap:14px; min-height:240px; border-style:dashed; background:transparent}
+.pt-card__logo--empty{display:block; border:1px dashed var(--pt-border); box-shadow:none; filter:none}
