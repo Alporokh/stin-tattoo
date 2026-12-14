@@ -1,46 +1,54 @@
 /* Partners section (from partners-kit), restyled for STIN:
-   white cards, hairline borders, square corners, mono labels, logos in greyscale until hover. */
-.pt-section{border-top:1px solid #E8E4DF}
+   white cards, hairline borders, square corners, mono labels, logos in greyscale until hover.
+   Compact layout: 4 cards per row, logo next to the name, description clamped to 2 lines. */
+.pt-section{border-top:1px solid #E8E4DF; padding-block:clamp(40px,5vw,64px)}
+.pt-section .sec-head{margin-bottom:24px}
+.pt-section .sec-head p{margin-top:10px}
+
 .pt-grid{
   --pt-bg:#FFFFFF; --pt-border:#E8E4DF; --pt-border-hover:#0A0A0A;
   --pt-text:#0A0A0A; --pt-muted:#6B6560; --pt-dot:#0A0A0A;
-  display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
 }
 @media (max-width:960px){.pt-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.pt-grid{grid-template-columns:1fr}}
 
 .pt-card{
-  display:flex; flex-direction:column; gap:4px; min-width:0; padding:28px 26px 24px;
+  display:flex; flex-direction:column; min-width:0; padding:18px;
   background:var(--pt-bg); border:1px solid var(--pt-border); border-radius:0;
   color:var(--pt-text); text-decoration:none; transition:border-color .35s ease;
 }
 a.pt-card:hover{border-color:var(--pt-border-hover)}
 a.pt-card:focus-visible{outline:1px solid var(--pt-text); outline-offset:3px}
 
-.pt-card__top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:24px}
+/* Logo on the left, name and category beside it; city badge floats top right */
+.pt-card__head{display:flex; align-items:flex-start; gap:12px}
+.pt-card__id{display:block; flex:1; min-width:0}
 .pt-card__logo{
-  width:72px; height:72px; flex:0 0 auto; border-radius:50%; object-fit:cover;
+  width:40px; height:40px; flex:0 0 auto; border-radius:50%; object-fit:cover;
   box-shadow:0 0 0 1px var(--pt-border); filter:grayscale(1); transition:filter .4s ease;
 }
 a.pt-card:hover .pt-card__logo{filter:none}
 .pt-card__pill{
-  display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--pt-border);
-  font-family:'JetBrains Mono','Courier New',monospace; font-size:.72rem; letter-spacing:.16em;
+  float:right; margin:0 0 4px 8px;
+  display:inline-flex; align-items:center; gap:6px; padding:4px 7px; border:1px solid var(--pt-border);
+  font-family:'JetBrains Mono','Courier New',monospace; font-size:.75rem; letter-spacing:.1em;
   text-transform:uppercase; color:var(--pt-muted); line-height:1; white-space:nowrap;
 }
-.pt-card__dot{width:5px; height:5px; border-radius:50%; background:var(--pt-dot)}
+.pt-card__dot{width:4px; height:4px; border-radius:50%; background:var(--pt-dot)}
 .pt-card__name{
-  font-family:'Inter',system-ui,sans-serif; font-weight:500; font-size:1.15rem;
-  line-height:1.25; letter-spacing:.01em; text-transform:uppercase;
+  display:block; font-family:'Inter',system-ui,sans-serif; font-weight:500; font-size:1.125rem;
+  line-height:1.2; letter-spacing:.01em; text-transform:uppercase;
 }
 .pt-card__cat{
-  font-family:'JetBrains Mono','Courier New',monospace; font-size:.7rem; letter-spacing:.16em;
-  text-transform:uppercase; color:var(--pt-muted);
+  display:block; margin-top:4px; font-family:'JetBrains Mono','Courier New',monospace; font-size:.8125rem;
+  line-height:1.3; letter-spacing:.06em; text-transform:uppercase; color:var(--pt-muted);
 }
-.pt-card__desc{margin-top:14px; font-size:.9rem; line-height:1.65; font-weight:300; color:var(--pt-muted)}
+.pt-card__desc{
+  margin-top:12px; font-size:.875rem; line-height:1.5; font-weight:300; color:var(--pt-muted);
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden;
+}
 .pt-card__url{
-  margin-top:auto; padding-top:20px; font-family:'JetBrains Mono','Courier New',monospace;
-  font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--pt-text);
+  margin-top:auto; padding-top:12px; font-family:'JetBrains Mono','Courier New',monospace;
+  font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--pt-text);
 }
-.pt-card--soon{align-items:center; justify-content:center; gap:14px; min-height:240px; border-style:dashed; background:transparent}
-.pt-card__logo--empty{display:block; border:1px dashed var(--pt-border); box-shadow:none; filter:none}
