@@ -682,6 +682,8 @@
 
     // Count a lead only when the enquiry actually reached Telegram
     if (delivered && typeof gtag === 'function') {
+      // Enhanced conversions: email/phone must be set before the events fire
+      if (window.stinSetUserData) window.stinSetUserData(data);
       gtag('event', 'generate_lead', {
         form_id: 'bookForm',
         form_name: 'booking_inquiry',
@@ -691,7 +693,7 @@
       });
       // Google Ads conversion for the same delivered enquiry
       gtag('event', 'conversion', {
-        send_to: 'AW-18404683250/3JAVCPCt94wdEPLbhMhE',
+        send_to: 'AW-18404683250/Oc3ECJrn4s4dEPLbhMhE',
         value: 1.0,
         currency: 'CZK'
       });

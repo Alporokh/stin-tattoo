@@ -194,3 +194,19 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Enhanced conversions: hand Google the lead's email (and phone, when valid)
+   right before the lead/conversion events. Values are sent unhashed; the
+   Google tag hashes them. Called from main.js and the inline form handlers. */
+window.stinSetUserData = function (data) {
+  if (!data || typeof gtag !== 'function') return;
+  var email = String(data.email || '').trim().toLowerCase();
+  var phone = String(data.phone || '').replace(/[^\d+]/g, '');
+  if (phone.indexOf('00') === 0) phone = '+' + phone.slice(2);
+  if (phone && phone.charAt(0) !== '+') phone = (phone.length === 9 ? '+420' : '+') + phone;
+  if (!/^\+\d{10,14}$/.test(phone)) phone = '';
+  var ud = {};
+  if (email) ud.email = email;
+  if (email && phone) ud.phone_number = phone;
+  if (ud.email) gtag('set', 'user_data', ud);
+};
