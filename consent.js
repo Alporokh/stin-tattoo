@@ -197,14 +197,19 @@
 
 /* Enhanced conversions: hand Google the lead's email (and phone, when valid)
    right before the lead/conversion events. Values are sent unhashed; the
-   Google tag hashes them. Called from main.js and the inline form handlers. */
+   Google tag hashes them before sending. Only runs when the visitor accepted
+   cookies. Called from main.js and the inline form handlers. */
 window.stinSetUserData = function (data) {
   if (!data || typeof gtag !== 'function') return;
+  // Same key as STORAGE_KEY above
+  var choice = null;
+  try { choice = localStorage.getItem('stin_consent_v2'); } catch (e) {}
+  if (choice !== 'accepted') return;
   var email = String(data.email || '').trim().toLowerCase();
   var phone = String(data.phone || '').replace(/[^\d+]/g, '');
   if (phone.indexOf('00') === 0) phone = '+' + phone.slice(2);
   if (phone && phone.charAt(0) !== '+') phone = (phone.length === 9 ? '+420' : '+') + phone;
-  if (!/^\+\d{10,14}$/.test(phone)) phone = '';
+  if (!/^\+[1-9]\d{9,13}$/.test(phone)) phone = '';
   var ud = {};
   if (email) ud.email = email;
   if (email && phone) ud.phone_number = phone;
