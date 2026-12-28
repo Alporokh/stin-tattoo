@@ -45,7 +45,8 @@
     });
   </script>
   <meta name="description" content="Tetovací studio v srdci Prahy (Malá Strana, Praha 1). Jemná, minimalistická, ornamentální i autorská tetování na míru. Rezervace předem i walk-in.">
-  <link rel="preload" as="image" href="images/stin-hero.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="images/stin-hero-960.webp" imagesrcset="images/stin-hero-640.webp 640w, images/stin-hero-960.webp 960w" imagesizes="(max-width: 960px) 100vw, 50vw" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="script" href="consent.js">
   <link rel="canonical" href="https://stintattoostudio.com/">
   <link rel="alternate" hreflang="cs" href="https://stintattoostudio.com/">
   <link rel="alternate" hreflang="en" href="https://stintattoostudio.com/">
@@ -74,11 +75,12 @@ transition:background .3s,color .3s,bottom .3s}
 @media (max-width:720px){.wa-float{right:24px;bottom:20px;padding:10px 14px}
 body.consent-open .wa-float{bottom:calc(var(--consent-h, 200px) + 26px)}}
 </style>
-  <link rel="stylesheet" href="style.css?v=20261121a">
+  <link rel="stylesheet" href="style.css?v=20261228a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "TattooParlor",
+    "@id": "https://stintattoostudio.com/#studio",
     "name": "STIN Tattoo Studio",
     "url": "https://stintattoostudio.com/",
     "telephone": "+420607511174",
@@ -205,7 +207,7 @@ body.consent-open .wa-float{bottom:calc(var(--consent-h, 200px) + 26px)}}
         </div>
 
         <div class="hero-image">
-          <img src="images/stin-hero.jpg" alt="STIN - tetovací studio Praha 1, Malá Strana (exteriér / sign)" loading="eager" fetchpriority="high" width="960" height="1280">
+          <img src="images/stin-hero-960.webp" srcset="images/stin-hero-640.webp 640w, images/stin-hero-960.webp 960w" sizes="(max-width: 960px) 100vw, 50vw" alt="STIN - tetovací studio Praha 1, Malá Strana (exteriér / sign)" loading="eager" fetchpriority="high" width="960" height="1280">
           <span class="hero-image-label">Míšeňská 73/5 · Praha</span>
           <span class="hero-ghost" aria-hidden="true">2022</span>
         </div>
