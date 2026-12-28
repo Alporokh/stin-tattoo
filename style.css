@@ -1490,10 +1490,11 @@ footer {
 
 /* Hero elements animate via CSS — no JS needed, avoids LCP penalty */
 @keyframes rv-hero {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(20px); }
+  to   { transform: none; }
 }
 #hero .rv {
+  opacity: 1; /* visible from the first paint; only the movement is animated */
   animation: rv-hero var(--dur-base) var(--ease-expo) both;
   transition: none;
 }
